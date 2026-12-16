@@ -20,6 +20,7 @@ import {
 import { useState, useRef, useEffect } from "react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { PainelParcerias, DocumentosInstitucionais } from "./transparencia";
 
 // ============================================================================
 // UTILITIES & HOOKS
@@ -376,7 +377,7 @@ const Lightbox = ({ image, onClose }: { image: GalleryImage | null, onClose: () 
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("all");
-  const [openTransparency, setOpenTransparency] = useState<string | null>("futebol");
+  const [openTransparency, setOpenTransparency] = useState<string | null>(null);
   const [isDonationOpen, setIsDonationOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   
@@ -631,91 +632,12 @@ export default function Home() {
              </div>
           </div>
 
-          <div className="lg:col-span-8 space-y-2">
-            {/* Accordion Item 1 */}
-            <div className="border border-neutral-200 bg-white p-1 rounded-sm">
-              <button 
-                onClick={() => setOpenTransparency(openTransparency === 'futebol' ? null : 'futebol')}
-                className={cn("w-full py-6 px-6 flex items-center justify-between text-left group transition-colors", openTransparency === 'futebol' ? 'bg-neutral-50' : 'bg-white')}
-              >
-                <div>
-                  <span className="text-[10px] font-bold text-blue-900 uppercase tracking-widest mb-1 block">Convênio Ativo</span>
-                  <h3 className="font-serif text-xl sm:text-2xl text-neutral-900">Termo de Fomento Nº 968401</h3>
-                </div>
-                <div className={`w-10 h-10 flex items-center justify-center border border-neutral-200 rounded-full transition-all duration-300 ${openTransparency === 'futebol' ? 'rotate-180 bg-neutral-900 text-white border-neutral-900' : ''}`}>
-                   <ChevronDown size={18} />
-                </div>
-              </button>
-              <AnimatePresence>
-                {openTransparency === 'futebol' && (
-                  <motion.div 
-                    initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="p-6 md:p-8 pt-0 grid md:grid-cols-2 gap-8 text-sm text-neutral-600 border-t border-neutral-100 mt-4">
-                       <div className="space-y-4">
-                          <div>
-                            <p className="font-bold text-neutral-900 mb-1">Objeto do Convênio</p>
-                            <p>Realização do evento Futebol 7 da 2ª Copa Lite no DF, promovendo inclusão e esporte.</p>
-                          </div>
-                          <div>
-                             <p className="font-bold text-neutral-900 mb-1">Status</p>
-                             <span className="inline-flex items-center gap-2 text-green-700 bg-green-50 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
-                               <CheckCircle2 size={12} /> Em Execução
-                             </span>
-                          </div>
-                       </div>
-                       <div className="space-y-4">
-                          <div>
-                             <p className="font-bold text-neutral-900 mb-1">Identificadores</p>
-                             <p className="font-mono bg-neutral-100 p-2 inline-block rounded">Proposta: 021203/2024</p>
-                             <p className="font-mono bg-neutral-100 p-2 inline-block rounded ml-2">Emenda: 44970009</p>
-                          </div>
-                          <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                             <button className="flex items-center justify-center gap-2 text-xs font-bold uppercase bg-neutral-100 hover:bg-blue-900 hover:text-white px-4 py-3 transition-colors w-full">
-                                <FileText size={14} /> Edital 01 (RH)
-                             </button>
-                             <button className="flex items-center justify-center gap-2 text-xs font-bold uppercase bg-neutral-100 hover:bg-blue-900 hover:text-white px-4 py-3 transition-colors w-full">
-                                <FileText size={14} /> Edital 02 (Bens)
-                             </button>
-                          </div>
-                       </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+          <div className="lg:col-span-8 space-y-6">
+            <PainelParcerias />
+            <DocumentosInstitucionais />
 
-             {/* Accordion Item 2 */}
-             <div className="border border-neutral-200 bg-white p-1 rounded-sm">
-              <button 
-                onClick={() => setOpenTransparency(openTransparency === 'estatuto' ? null : 'estatuto')}
-                className={cn("w-full py-6 px-6 flex items-center justify-between text-left group transition-colors", openTransparency === 'estatuto' ? 'bg-neutral-50' : 'bg-white')}
-              >
-                <div>
-                  <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1 block">Institucional</span>
-                  <h3 className="font-serif text-xl sm:text-2xl text-neutral-900">Estatuto e Atas</h3>
-                </div>
-                <div className={`w-10 h-10 flex items-center justify-center border border-neutral-200 rounded-full transition-all duration-300 ${openTransparency === 'estatuto' ? 'rotate-180 bg-neutral-900 text-white border-neutral-900' : ''}`}>
-                   <ChevronDown size={18} />
-                </div>
-              </button>
-              <AnimatePresence>
-                {openTransparency === 'estatuto' && (
-                  <motion.div 
-                    initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="p-6 md:p-8 pt-0 border-t border-neutral-100 mt-4">
-                       <p className="text-neutral-600 mb-4 text-sm">Disponibilizamos nosso Estatuto Social e as atas das últimas assembleias para conferência pública.</p>
-                       <a href="https://drive.google.com/file/d/1yjxx43XIuhdNmz0GGe9W904OBAEZC7yL/view" target="_blank" className="inline-flex items-center gap-2 text-sm font-bold text-blue-900 hover:text-blue-700 underline decoration-blue-200 underline-offset-4">
-                          <ExternalLink size={16} /> Acessar pasta completa no Google Drive
-                       </a>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+            <div className="space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500 pt-4 pb-2">Editais de Cotação Prévia</h3>
 
             {/* Accordion Item 3: Edital 001/2026 - RH */}
             <div className="border border-neutral-200 bg-white p-1 rounded-sm mt-2">
@@ -817,6 +739,7 @@ export default function Home() {
                         </motion.div>
                     )}
                 </AnimatePresence>
+            </div>
             </div>
           </div>
         </div>
