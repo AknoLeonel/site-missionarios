@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Identidade visual AMDFE Missionários (Manual de Marca)
+   Azul Missão, Preto e Off-white sustentam a marca; Azul Energia e Dourado
+   entram pontualmente, um destaque por peça.
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
+  --background: #f5f3ee;
   --foreground: #171717;
 }
 
 @theme inline {
+  --color-missao: #1d3f91;
+  --color-missao-escuro: #16306f;
+  --color-energia: #426cff;
+  --color-dourado: #e5b84c;
+  --color-preto: #171717;
+  --color-offwhite: #f5f3ee;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Montserrat: textos e informações institucionais */
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  /* Barlow Condensed ExtraBold: títulos e chamadas de impacto */
+  --font-display: var(--font-barlow), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-barlow), ui-sans-serif, sans-serif;
+  /* Frases emocionais e editoriais (substituto livre da Acumin Pro Wide Italic) */
+  --font-editorial: var(--font-archivo), ui-sans-serif, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Frase emocional: itálico largo */
+.font-editorial {
+  font-style: italic;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+}
+
+/* Títulos em Barlow Condensed já nascem em peso forte */
+@layer base {
+  .font-serif,
+  .font-display {
+    font-weight: 700;
+  }
 }
