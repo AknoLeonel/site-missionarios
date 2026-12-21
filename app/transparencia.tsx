@@ -174,7 +174,7 @@ export function PainelParcerias() {
     <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-7 shadow-sm">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-5">
         <h3 className="font-semibold text-neutral-900 flex items-center gap-2">
-          <Landmark size={16} className="text-blue-900" /> Parcerias com a União
+          <Landmark size={16} className="text-missao" /> Parcerias com a União
         </h3>
         <span className="text-xs text-neutral-500">
           CNPJ {CNPJ} · Atualizado em: {DADOS_ATUALIZADOS_EM}
@@ -183,7 +183,7 @@ export function PainelParcerias() {
 
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 mb-6">
         {kpis.map((k) => (
-          <div key={k.label} className="rounded-xl border border-neutral-200 bg-gradient-to-br from-white to-slate-50 p-4">
+          <div key={k.label} className="rounded-xl border border-neutral-200 bg-gradient-to-br from-white to-neutral-50 p-4">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 mb-1">{k.label}</p>
             <p className="font-serif text-xl sm:text-3xl text-neutral-900 tabular-nums whitespace-nowrap">{k.value}</p>
           </div>
@@ -223,7 +223,7 @@ export function PainelParcerias() {
                 href={inst.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-900 hover:underline underline-offset-4"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-missao hover:underline underline-offset-4"
               >
                 Ver no Transferegov <ExternalLink size={12} />
               </a>
@@ -236,7 +236,7 @@ export function PainelParcerias() {
         href={PAINEL_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-2 inline-flex items-center gap-1.5 text-xs text-neutral-500 hover:text-blue-900"
+        className="mt-2 inline-flex items-center gap-1.5 text-xs text-neutral-500 hover:text-missao"
       >
         Fonte: Painel Discricionárias e Legais (Transferegov) <ExternalLink size={12} />
       </a>
@@ -265,7 +265,7 @@ export function DocumentosInstitucionais() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.05 }}
-            className="rounded-xl border border-neutral-200 bg-gradient-to-br from-white to-slate-100 p-4 flex flex-col"
+            className="rounded-xl border border-neutral-200 bg-gradient-to-br from-white to-neutral-100 p-4 flex flex-col"
           >
             <span className="text-[10px] font-medium uppercase tracking-wider text-neutral-500">{doc.tipo}</span>
             <p className="font-semibold text-neutral-900 leading-snug mt-0.5">{doc.titulo}</p>
@@ -276,7 +276,7 @@ export function DocumentosInstitucionais() {
               href={doc.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 self-start inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-4 py-1.5 text-xs font-medium text-neutral-800 hover:border-blue-900 hover:text-blue-900 transition-colors"
+              className="mt-3 self-start inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-4 py-1.5 text-xs font-medium text-neutral-800 hover:border-missao hover:text-missao transition-colors"
             >
               <FileText size={13} className="text-neutral-400" /> Ver documento
             </a>
@@ -288,7 +288,7 @@ export function DocumentosInstitucionais() {
         href={PASTA_DOCUMENTOS}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-900 hover:text-blue-700 underline decoration-blue-200 underline-offset-4"
+        className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-missao hover:text-energia underline decoration-missao/30 underline-offset-4"
       >
         <FolderOpen size={16} /> Pasta com todos os documentos
       </a>

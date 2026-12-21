@@ -1,22 +1,32 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Barlow_Condensed, Montserrat, Archivo } from "next/font/google";
 import "./globals.css";
 
-// Fonte Serifada para Títulos (Elegância/Tradição)
-const playfair = Playfair_Display({ 
-  subsets: ["latin"], 
-  variable: "--font-playfair" 
+// Títulos e chamadas de impacto
+const barlow = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-barlow",
 });
 
-// Fonte Sans para Texto (Modernidade/Leitura)
-const inter = Inter({ 
-  subsets: ["latin"], 
-  variable: "--font-inter" 
+// Textos e informações institucionais
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-montserrat",
+});
+
+// Frases emocionais (itálico largo, no lugar da Acumin Pro Wide Italic)
+const archivo = Archivo({
+  subsets: ["latin"],
+  style: ["italic"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
 export const metadata: Metadata = {
-  title: "AHMDF - Missionários",
-  description: "Unindo comunidades através do esporte e da cultura.",
+  title: "AMDFE Missionários",
+  description: "O propósito nos move. Esporte, cultura e ação social no Distrito Federal e Entorno.",
 };
 
 export default function RootLayout({
@@ -26,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-br" className="scroll-smooth">
-      <body className={`${playfair.variable} ${inter.variable} font-sans bg-slate-50 text-slate-900 antialiased overflow-x-hidden`}>
+      <body className={`${barlow.variable} ${montserrat.variable} ${archivo.variable} font-sans bg-offwhite text-preto antialiased overflow-x-hidden`}>
         {children}
       </body>
     </html>

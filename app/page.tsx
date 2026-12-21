@@ -192,7 +192,7 @@ const BLOG_POSTS: BlogPost[] = [
     date: "10 FEV 2026",
     image: "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=600&q=80",
     cat: "Notícia",
-    author: "Redação AHMDF"
+    author: "Redação AMDFE"
   },
   {
     id: 3,
@@ -208,7 +208,7 @@ const BLOG_POSTS: BlogPost[] = [
 const TESTIMONIALS: Testimonial[] = [
   { id: 1, name: "Maria Clara", role: "Mãe de Aluno", text: "O projeto mudou a vida do meu filho. Antes ele ficava na rua, hoje ele sonha em ser atleta e melhorou as notas na escola.", avatar: "https://i.pravatar.cc/150?img=1" },
   { id: 2, name: "Lucas Ferreira", role: "Ex-Aluno e Voluntário", text: "Eu cresci jogando na Copa Lite. Hoje, volto como treinador para retribuir tudo o que fizeram por mim. Gratidão eterna.", avatar: "https://i.pravatar.cc/150?img=11" },
-  { id: 3, name: "Fernanda Costa", role: "Parceira Local", text: "A seriedade e a transparência da AHMDF nos dá segurança para investir. Vemos o resultado no sorriso das crianças.", avatar: "https://i.pravatar.cc/150?img=5" },
+  { id: 3, name: "Fernanda Costa", role: "Parceira Local", text: "A seriedade e a transparência da AMDFE nos dá segurança para investir. Vemos o resultado no sorriso das crianças.", avatar: "https://i.pravatar.cc/150?img=5" },
 ];
 
 const FAQ_DATA = [
@@ -246,19 +246,19 @@ const CustomCursor = () => {
   return (
     <div 
       ref={cursorRef}
-      className="fixed w-6 h-6 border-2 border-blue-600 rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 transition-transform duration-75 ease-out mix-blend-difference"
+      className="fixed w-6 h-6 border-2 border-energia rounded-full pointer-events-none z-[9999] -tranneutral-x-1/2 -tranneutral-y-1/2 transition-transform duration-75 ease-out mix-blend-difference"
     />
   );
 };
 
-const SectionHeader = ({ title, subtitle, light = false, align = "left" }: { title: string, subtitle?: string, light?: boolean, align?: "left" | "center" }) => (
+const SectionHeader = ({ title, subtitle, light = false, align = "left", compact = false }: { title: string, subtitle?: string, light?: boolean, align?: "left" | "center", compact?: boolean }) => (
   <div className={cn("mb-16 md:mb-24 px-2", align === "center" ? "text-center" : "text-left")}>
     {subtitle && (
       <motion.span 
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className={cn("block text-xs font-bold uppercase tracking-[0.2em] mb-4", light ? "text-neutral-400" : "text-blue-900")}
+        className={cn("block text-xs font-bold uppercase tracking-[0.2em] mb-4", light ? "text-neutral-400" : "text-missao")}
       >
         {subtitle}
       </motion.span>
@@ -268,7 +268,7 @@ const SectionHeader = ({ title, subtitle, light = false, align = "left" }: { tit
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: 0.1 }}
-      className={cn("font-serif text-4xl md:text-5xl lg:text-7xl font-light tracking-tight leading-[1.1]", light ? "text-white" : "text-neutral-900")}
+      className={cn("font-display font-extrabold uppercase tracking-tight leading-[0.95]", compact ? "text-5xl md:text-6xl lg:text-[2.75rem] xl:text-6xl" : "text-5xl md:text-6xl lg:text-8xl", light ? "text-white" : "text-neutral-900")}
     >
       {title}
     </motion.h2>
@@ -277,7 +277,7 @@ const SectionHeader = ({ title, subtitle, light = false, align = "left" }: { tit
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true }}
       transition={{ delay: 0.3, duration: 0.8 }}
-      className={cn("mt-6 h-[2px] w-24 origin-left", light ? "bg-white/30" : "bg-blue-900", align === "center" && "mx-auto")} 
+      className={cn("mt-6 h-[2px] w-24 origin-left", light ? "bg-white/30" : "bg-missao", align === "center" && "mx-auto")} 
     />
   </div>
 );
@@ -318,8 +318,8 @@ const DonationModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => vo
         <button onClick={onClose} className="absolute top-4 right-4 p-2 hover:bg-neutral-100 rounded-full transition"><X className="text-neutral-500" /></button>
         
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 text-blue-900">
-             <Heart size={32} className="fill-blue-900" />
+          <div className="w-16 h-16 bg-missao/10 rounded-full flex items-center justify-center mx-auto mb-4 text-missao">
+             <Heart size={32} className="fill-missao" />
           </div>
           <h3 className="font-serif text-3xl text-neutral-900">Faça a Diferença</h3>
           <p className="text-neutral-500 mt-2 text-sm">Sua doação mantém nossos projetos vivos.</p>
@@ -333,12 +333,12 @@ const DonationModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => vo
                44.441.844/0001-43
              </code>
           </div>
-          <button className="mt-4 text-xs font-bold text-blue-900 flex items-center justify-center gap-2 hover:underline">
+          <button className="mt-4 text-xs font-bold text-missao flex items-center justify-center gap-2 hover:underline">
             <Copy size={12} /> Copiar Chave
           </button>
         </div>
 
-        <button className="w-full py-4 bg-blue-900 text-white font-bold uppercase tracking-widest hover:bg-blue-800 transition-colors shadow-lg shadow-blue-900/20 rounded-xl">
+        <button className="w-full py-4 bg-missao text-white font-bold uppercase tracking-widest hover:bg-missao-escuro transition-colors shadow-lg shadow-missao/20 rounded-xl">
           Confirmar Doação Enviada
         </button>
       </motion.div>
@@ -396,7 +396,7 @@ export default function Home() {
   const prevTestimonial = () => setCurrentTestimonial((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
 
   return (
-    <main className="w-full relative bg-[#FAFAF9] text-neutral-900 font-sans selection:bg-blue-900 selection:text-white overflow-x-hidden">
+    <main className="w-full relative bg-offwhite text-neutral-900 font-sans selection:bg-missao selection:text-white overflow-x-hidden">
       <CustomCursor />
       <DonationModal isOpen={isDonationOpen} onClose={() => setIsDonationOpen(false)} />
       <AnimatePresence>
@@ -404,31 +404,28 @@ export default function Home() {
       </AnimatePresence>
 
       {/* Scroll Progress Bar */}
-      <motion.div className="fixed top-0 left-0 right-0 h-1 bg-blue-600 origin-left z-[100]" style={{ scaleX }} />
+      <motion.div className="fixed top-0 left-0 right-0 h-1 bg-energia origin-left z-[100]" style={{ scaleX }} />
 
       {/* --- NAVIGATION (MODIFIED: LOGO ONLY) --- */}
       <motion.nav 
-        className="fixed top-0 w-full z-50 bg-[#FAFAF9]/80 backdrop-blur-md border-b border-neutral-200 transition-all duration-300"
+        className="fixed top-0 w-full z-50 bg-offwhite/80 backdrop-blur-md border-b border-neutral-200 transition-all duration-300"
       >
         <div className="max-w-[1800px] mx-auto px-4 sm:px-6 h-20 sm:h-24 flex items-center justify-between">
           <a href="#" className="flex items-center gap-3 z-50">
-             {/* Logo Aumentada e sem texto */}
-             <div className="relative w-12 h-12 sm:w-16 sm:h-16 hover:scale-105 transition-transform duration-300">
-                <Image src="/LOGO-missionáriosd.png" alt="AHMDF" fill className="object-contain" priority />
-             </div>
+             <Image src="/marca/logo-amdfe-preto.png" alt="AMDFE Missionários" width={1202} height={410} className="h-9 sm:h-11 w-auto hover:opacity-80 transition-opacity" priority />
           </a>
 
           {/* Desktop Links */}
-          <div className="hidden lg:flex items-center gap-10">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-10">
             {NAVIGATION.map((item) => (
-              <a key={item.name} href={item.href} className="text-xs font-bold uppercase tracking-widest text-neutral-500 hover:text-blue-900 transition-colors relative group">
+              <a key={item.name} href={item.href} className="text-xs font-bold uppercase tracking-widest text-neutral-500 hover:text-missao transition-colors relative group">
                 {item.name}
-                <span className="absolute -bottom-2 left-0 w-0 h-[2px] bg-blue-900 transition-all duration-300 group-hover:w-full"></span>
+                <span className="absolute -bottom-2 left-0 w-0 h-[2px] bg-missao transition-all duration-300 group-hover:w-full"></span>
               </a>
             ))}
             <button 
               onClick={() => setIsDonationOpen(true)}
-              className="px-8 py-3 bg-neutral-900 text-white text-xs font-bold uppercase tracking-widest hover:bg-blue-900 transition-colors rounded-none"
+              className="px-8 py-3 bg-neutral-900 text-white text-xs font-bold uppercase tracking-widest hover:bg-missao transition-colors rounded-none"
             >
               Doar Agora
             </button>
@@ -446,79 +443,77 @@ export default function Home() {
         {isMenuOpen && (
           <motion.div 
             initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 bg-[#FAFAF9] z-40 flex flex-col justify-center items-center gap-8 lg:hidden px-6"
+            className="fixed inset-0 bg-offwhite z-40 flex flex-col justify-center items-center gap-8 lg:hidden px-6"
           >
              {NAVIGATION.map((item) => (
-              <a key={item.name} href={item.href} onClick={() => setIsMenuOpen(false)} className="font-serif text-3xl sm:text-4xl text-neutral-900 hover:text-blue-900 transition-colors">
+              <a key={item.name} href={item.href} onClick={() => setIsMenuOpen(false)} className="font-serif text-3xl sm:text-4xl text-neutral-900 hover:text-missao transition-colors">
                 {item.name}
               </a>
             ))}
             <div className="w-16 h-[1px] bg-neutral-300 my-4"></div>
-            <button onClick={() => { setIsDonationOpen(true); setIsMenuOpen(false); }} className="w-full max-w-xs py-4 bg-blue-900 text-white font-bold uppercase tracking-widest">
+            <button onClick={() => { setIsDonationOpen(true); setIsMenuOpen(false); }} className="w-full max-w-xs py-4 bg-missao text-white font-bold uppercase tracking-widest">
                Quero Doar
             </button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* --- HERO SECTION (MODIFIED: ALIGNMENT & IMAGE SIZE) --- */}
-      <section id="inicio" className="pt-32 pb-16 md:pt-48 md:pb-32 px-4 sm:px-6 max-w-[1800px] mx-auto w-full overflow-hidden">
-        {/* Changed items-end to items-center for vertical centering */}
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-          <div className="lg:col-span-7 order-2 lg:order-1">
+      {/* --- HERO (Manual de Marca: Azul Missão + Off-white, destaque Dourado) --- */}
+      <section id="inicio" className="relative bg-missao text-offwhite pt-32 pb-16 md:pt-44 md:pb-28 px-4 sm:px-6 w-full overflow-hidden">
+        {/* Símbolo da marca como marca d'água */}
+        <div className="pointer-events-none absolute -right-24 top-10 w-[520px] h-[540px] opacity-[0.07] hidden md:block">
+          <Image src="/marca/simbolo-amdfe-branco.png" alt="" fill className="object-contain" aria-hidden />
+        </div>
+        <div className="relative max-w-[1800px] mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-6 order-2 lg:order-1">
              <motion.div 
                initial={{ opacity: 0, x: -20 }}
                animate={{ opacity: 1, x: 0 }}
                transition={{ duration: 0.8 }}
              >
-               <div className="flex items-center gap-3 mb-6">
-                 <div className="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></div>
-                 <span className="text-blue-900 font-bold tracking-widest text-[10px] sm:text-xs uppercase">
-                   Transformando Vidas Desde 2018
-                 </span>
-               </div>
-               
-               <h1 className="font-serif text-5xl sm:text-6xl md:text-8xl lg:text-[6.5rem] leading-[1] tracking-tighter text-neutral-900 mb-8 break-words">
-                 O Esporte <br className="hidden sm:block"/>
-                 <span className="text-neutral-400 italic font-light">Transforma.</span>
+               <p className="font-editorial text-dourado text-xl sm:text-2xl mb-4">O propósito nos move.</p>
+
+               <h1 className="font-display font-extrabold uppercase text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem] 2xl:text-[8.5rem] leading-[0.9] tracking-tight mb-8">
+                 Movimento <br className="hidden sm:block"/>
+                 que transforma.
                </h1>
                
-               <p className="text-base sm:text-lg md:text-xl text-neutral-600 max-w-xl leading-relaxed mb-10 border-l-2 border-neutral-200 pl-6">
-                 Unindo comunidades vulneráveis através da excelência no esporte e da liberdade na cultura. <strong className="text-neutral-900">Junte-se à nossa missão.</strong>
+               <p className="text-base sm:text-lg text-offwhite/80 max-w-xl leading-relaxed mb-10 border-l-2 border-offwhite/30 pl-6">
+                 Esporte, cultura e ação social para crianças, jovens e famílias do Distrito Federal e Entorno. <strong className="text-offwhite">Junte-se à nossa missão.</strong>
                </p>
                
                <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6">
-                 <button onClick={() => setIsDonationOpen(true)} className="px-8 sm:px-10 py-4 bg-neutral-900 text-white text-xs sm:text-sm font-bold uppercase tracking-widest hover:bg-blue-900 transition-all shadow-lg hover:shadow-xl w-full sm:w-auto text-center">
+                 <button onClick={() => setIsDonationOpen(true)} className="px-8 sm:px-10 py-4 bg-offwhite text-missao text-xs sm:text-sm font-bold uppercase tracking-widest hover:bg-white transition-all shadow-lg hover:shadow-xl w-full sm:w-auto text-center">
                    Seja um Padrinho
                  </button>
-                 <a href="#projetos" className="px-8 sm:px-10 py-4 border border-neutral-300 text-neutral-900 text-xs sm:text-sm font-bold uppercase tracking-widest hover:border-neutral-900 hover:bg-white transition-all flex items-center justify-center gap-2 w-full sm:w-auto">
+                 <a href="#projetos" className="px-8 sm:px-10 py-4 border border-offwhite/40 text-offwhite text-xs sm:text-sm font-bold uppercase tracking-widest hover:border-offwhite hover:bg-offwhite/10 transition-all flex items-center justify-center gap-2 w-full sm:w-auto">
                    Nossos Projetos <ArrowRight size={16} />
                  </a>
                </div>
              </motion.div>
           </div>
 
-          <div className="lg:col-span-5 relative mt-8 lg:mt-0 order-1 lg:order-2">
+          <div className="lg:col-span-6 relative order-1 lg:order-2">
              <motion.div 
                initial={{ opacity: 0, scale: 0.95 }}
                animate={{ opacity: 1, scale: 1 }}
                transition={{ duration: 1, delay: 0.2 }}
-               // Reduced max-width here (max-w-md instead of max-w-lg/none) to make image slightly smaller
-               className="relative aspect-[3/4] md:aspect-[4/5] w-full max-w-sm md:max-w-md mx-auto overflow-hidden bg-neutral-200 rounded-sm"
+               className="relative aspect-[4/3] lg:aspect-[16/11] w-full overflow-hidden bg-missao-escuro shadow-2xl"
              >
                 <Image 
-                  src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=1000" 
-                  alt="Hero Image - Criança Jogando" 
+                  src="/copa-uniao-satelite.jpg" 
+                  alt="Atletas e família com o troféu da Copa União Satélite" 
                   fill 
-                  className="object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-out scale-105 hover:scale-100"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
                   priority
                 />
-                <div className="absolute top-4 right-4 bg-white/90 backdrop-blur px-4 py-2 text-xs font-bold uppercase tracking-widest z-10">
-                   Brasília - DF
+                <div className="absolute top-4 right-4 bg-preto/80 backdrop-blur px-4 py-2 text-xs font-bold uppercase tracking-widest text-offwhite z-10">
+                   Brasília · DF e Entorno
                 </div>
-                <div className="absolute bottom-0 left-0 bg-white p-6 md:p-8 max-w-[80%] border-t-4 border-blue-900">
-                   <p className="font-serif text-xl sm:text-2xl mb-1 text-neutral-900">Copa Lite</p>
-                   <p className="text-[10px] sm:text-xs text-neutral-500 uppercase tracking-widest">Final 2025 • Guará</p>
+                <div className="absolute bottom-0 left-0 bg-offwhite text-preto px-6 py-4 md:px-8 md:py-5 border-t-4 border-dourado">
+                   <p className="font-display font-extrabold uppercase text-2xl sm:text-3xl leading-none mb-1">Copa União Satélite</p>
+                   <p className="text-[10px] sm:text-xs text-neutral-500 uppercase tracking-widest">Termo de Fomento Nº 992769</p>
                 </div>
              </motion.div>
           </div>
@@ -526,16 +521,16 @@ export default function Home() {
       </section>
 
       {/* --- MARQUEE (Scrolling Text) --- */}
-      <div className="w-full overflow-hidden bg-blue-900 py-4">
+      <div className="w-full overflow-hidden bg-preto py-4">
          <motion.div 
            animate={{ x: [0, -1000] }}
            transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
-           className="whitespace-nowrap flex gap-8 text-white/80 font-bold uppercase tracking-widest text-xs sm:text-sm"
+           className="whitespace-nowrap flex gap-8 text-offwhite font-display font-bold uppercase tracking-[0.2em] text-sm sm:text-base"
          >
            {[...Array(10)].map((_, i) => (
              <span key={i} className="flex items-center gap-8">
-               <span>Disciplina • Respeito • Cidadania • Fé • Inclusão</span>
-               <Sparkles size={12} className="text-blue-400" />
+               <span>Esporte • Cultura • Ação Social • Movimento que transforma</span>
+               <Sparkles size={12} className="text-energia" />
              </span>
            ))}
          </motion.div>
@@ -549,7 +544,7 @@ export default function Home() {
                <h3 className="font-serif text-5xl md:text-6xl text-neutral-900 mb-2">
                  <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                </h3>
-               <p className="text-xs font-bold uppercase tracking-widest text-neutral-400 group-hover:text-blue-900 transition-colors mb-2">{stat.label}</p>
+               <p className="text-xs font-bold uppercase tracking-widest text-neutral-400 group-hover:text-missao transition-colors mb-2">{stat.label}</p>
                <p className="text-sm text-neutral-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300">{stat.description}</p>
             </div>
           ))}
@@ -568,11 +563,11 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="group border-t border-neutral-200 pt-8 hover:border-blue-900 transition-colors duration-500 flex flex-col h-full"
+              className="group border-t border-neutral-200 pt-8 hover:border-missao transition-colors duration-500 flex flex-col h-full"
             >
                <div className="flex justify-between items-start mb-6">
-                 <span className="block text-xs font-bold text-neutral-300 group-hover:text-blue-900 transition-colors">0{i + 1}</span>
-                 <ArrowUpRight className="text-neutral-300 group-hover:text-blue-900 transition-colors group-hover:translate-x-1 group-hover:-translate-y-1 duration-300" />
+                 <span className="block text-xs font-bold text-neutral-300 group-hover:text-missao transition-colors">0{i + 1}</span>
+                 <ArrowUpRight className="text-neutral-300 group-hover:text-missao transition-colors group-hover:tranneutral-x-1 group-hover:-tranneutral-y-1 duration-300" />
                </div>
                
                <div className="aspect-video w-full overflow-hidden bg-neutral-100 mb-6 grayscale group-hover:grayscale-0 transition-all duration-500">
@@ -586,7 +581,7 @@ export default function Home() {
                
                <div className="flex flex-wrap gap-2 mt-auto">
                  {service.tags.map(tag => (
-                   <span key={tag} className="text-[10px] uppercase border border-neutral-200 px-3 py-1 text-neutral-500 font-medium group-hover:border-blue-900 group-hover:text-blue-900 transition-colors">{tag}</span>
+                   <span key={tag} className="text-[10px] uppercase border border-neutral-200 px-3 py-1 text-neutral-500 font-medium group-hover:border-missao group-hover:text-missao transition-colors">{tag}</span>
                  ))}
                </div>
             </motion.div>
@@ -606,7 +601,7 @@ export default function Home() {
                 <h4 className="text-lg md:text-xl font-medium mb-3 text-neutral-200">{item.title}</h4>
                 <p className="text-neutral-400 text-sm leading-relaxed max-w-xs">{item.desc}</p>
                 {/* Dot for mobile visual */}
-                <div className="absolute left-[-5px] top-3 w-2 h-2 bg-blue-500 rounded-full md:hidden"></div>
+                <div className="absolute left-[-5px] top-3 w-2 h-2 bg-energia rounded-full md:hidden"></div>
               </div>
             ))}
           </div>
@@ -617,14 +612,14 @@ export default function Home() {
       <section id="transparencia" className="py-24 md:py-32 px-4 sm:px-6 max-w-[1800px] mx-auto">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-4">
-             <SectionHeader title="Transparência" subtitle="Prestação de Contas" />
+             <SectionHeader title="Transparência" subtitle="Prestação de Contas" compact />
              <p className="text-neutral-600 mb-8 text-lg">
                Acesso público a todos os documentos institucionais, balanços e termos de fomento. <strong>Integridade é nossa base.</strong>
              </p>
              <div className="relative aspect-video bg-neutral-100 overflow-hidden group cursor-pointer shadow-xl">
                 <Image src="/transparencia-missionarios.png" alt="Portal Mais Brasil" fill className="object-cover opacity-90 group-hover:opacity-100 transition-opacity" />
                 <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors">
-                   <a href="/transparencia-missionarios.png" target="_blank" className="bg-white/95 backdrop-blur px-6 py-3 text-xs font-bold uppercase tracking-widest hover:bg-blue-900 hover:text-white transition-colors shadow-lg">
+                   <a href="/transparencia-missionarios.png" target="_blank" className="bg-white/95 backdrop-blur px-6 py-3 text-xs font-bold uppercase tracking-widest hover:bg-missao hover:text-white transition-colors shadow-lg">
                      <Search size={14} className="inline mr-2" />
                      Visualizar Portal
                    </a>
@@ -646,7 +641,7 @@ export default function Home() {
                     className={cn("w-full py-6 px-6 flex items-center justify-between text-left group transition-colors", openTransparency === 'edital1' ? 'bg-neutral-50' : 'bg-white')}
                 >
                     <div>
-                        <span className="text-[10px] font-bold text-blue-900 uppercase tracking-widest mb-1 block">Processo Seletivo</span>
+                        <span className="text-[10px] font-bold text-missao uppercase tracking-widest mb-1 block">Processo Seletivo</span>
                         <h3 className="font-serif text-xl sm:text-2xl text-neutral-900">Cotação Prévia Nº 001/2026 - RH</h3>
                     </div>
                     <div className={`w-10 h-10 flex items-center justify-center border border-neutral-200 rounded-full transition-all duration-300 ${openTransparency === 'edital1' ? 'rotate-180 bg-neutral-900 text-white border-neutral-900' : ''}`}>
@@ -679,7 +674,7 @@ export default function Home() {
                                         <p><strong>Critério:</strong> Menor preço por item</p>
                                     </div>
                                     <div className="pt-2">
-                                        <a href="/Edital RH (1).docx (1).pdf" target="_blank" className="flex items-center justify-center gap-2 text-xs font-bold uppercase bg-blue-900 text-white hover:bg-blue-800 px-4 py-3 transition-colors w-full">
+                                        <a href="/Edital RH (1).docx (1).pdf" target="_blank" className="flex items-center justify-center gap-2 text-xs font-bold uppercase bg-missao text-white hover:bg-missao-escuro px-4 py-3 transition-colors w-full">
                                             <FileText size={14} /> Baixar Edital Completo
                                         </a>
                                     </div>
@@ -697,7 +692,7 @@ export default function Home() {
                     className={cn("w-full py-6 px-6 flex items-center justify-between text-left group transition-colors", openTransparency === 'edital2' ? 'bg-neutral-50' : 'bg-white')}
                 >
                     <div>
-                        <span className="text-[10px] font-bold text-blue-900 uppercase tracking-widest mb-1 block">Aquisições</span>
+                        <span className="text-[10px] font-bold text-missao uppercase tracking-widest mb-1 block">Aquisições</span>
                         <h3 className="font-serif text-xl sm:text-2xl text-neutral-900">Cotação Prévia Nº 002/2026 - Bens e Serviços</h3>
                     </div>
                     <div className={`w-10 h-10 flex items-center justify-center border border-neutral-200 rounded-full transition-all duration-300 ${openTransparency === 'edital2' ? 'rotate-180 bg-neutral-900 text-white border-neutral-900' : ''}`}>
@@ -730,7 +725,7 @@ export default function Home() {
                                         <p><strong>Critério:</strong> Menor preço por item</p>
                                     </div>
                                     <div className="pt-2">
-                                        <a href="/Edital_Bens_e_Serviços (1) (1).docx (1).pdf" target="_blank" className="flex items-center justify-center gap-2 text-xs font-bold uppercase bg-blue-900 text-white hover:bg-blue-800 px-4 py-3 transition-colors w-full">
+                                        <a href="/Edital_Bens_e_Serviços (1) (1).docx (1).pdf" target="_blank" className="flex items-center justify-center gap-2 text-xs font-bold uppercase bg-missao text-white hover:bg-missao-escuro px-4 py-3 transition-colors w-full">
                                             <FileText size={14} /> Baixar Edital Completo
                                         </a>
                                     </div>
@@ -781,7 +776,7 @@ export default function Home() {
                   <Image src={img.src} alt={img.alt} fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-neutral-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-center">
                     <ZoomIn className="text-white mb-2" size={32} />
-                    <span className="text-white font-serif text-lg italic">{img.alt}</span>
+                    <span className="text-white font-editorial text-lg">{img.alt}</span>
                     <span className="text-white/70 text-xs uppercase tracking-widest mt-2">{img.cat}</span>
                   </div>
                 </motion.div>
@@ -792,11 +787,11 @@ export default function Home() {
       </section>
 
       {/* --- TESTIMONIALS (Custom Slider) --- */}
-      <section className="py-24 md:py-32 bg-[#F5F5F0] px-4 sm:px-6 overflow-hidden">
+      <section className="py-24 md:py-32 bg-offwhite px-4 sm:px-6 overflow-hidden">
         <div className="max-w-[1800px] mx-auto">
           <div className="flex flex-col items-center text-center mb-16">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] mb-4 text-blue-900">Depoimentos</span>
-            <h2 className="font-serif text-4xl md:text-5xl">Vidas Transformadas</h2>
+            <span className="text-xs font-bold uppercase tracking-[0.2em] mb-4 text-missao">Depoimentos</span>
+            <h2 className="font-display font-extrabold uppercase text-5xl md:text-6xl">Vidas Transformadas</h2>
           </div>
 
           <div className="relative max-w-4xl mx-auto">
@@ -809,8 +804,8 @@ export default function Home() {
                 transition={{ duration: 0.5 }}
                 className="text-center"
               >
-                 <Quote size={48} className="text-blue-900/20 mx-auto mb-8" />
-                 <p className="font-serif text-2xl md:text-4xl text-neutral-900 leading-relaxed mb-10">
+                 <Quote size={48} className="text-missao/20 mx-auto mb-8" />
+                 <p className="font-editorial text-xl md:text-3xl text-neutral-900 leading-relaxed mb-10">
                    "{TESTIMONIALS[currentTestimonial].text}"
                  </p>
                  <div className="flex flex-col items-center gap-4">
@@ -848,12 +843,12 @@ export default function Home() {
                         <Image src={post.image} alt={post.title} width={600} height={400} className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100" />
                      </div>
                      <div className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest mb-3">
-                        <span className="text-white bg-blue-900 px-2 py-1">{post.cat}</span>
+                        <span className="text-white bg-missao px-2 py-1">{post.cat}</span>
                         <span>{post.date}</span>
                      </div>
                      <h3 className="text-xl md:text-2xl font-serif text-white mb-4 leading-tight group-hover:underline decoration-1 underline-offset-4">{post.title}</h3>
                      <p className="text-sm leading-relaxed mb-6 flex-grow">{post.excerpt}</p>
-                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white group-hover:translate-x-2 transition-transform">
+                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white group-hover:tranneutral-x-2 transition-transform">
                         Ler Artigo <ArrowRight size={12} />
                      </div>
                   </article>
@@ -868,7 +863,7 @@ export default function Home() {
          <div className="space-y-6">
             {FAQ_DATA.map((faq, i) => (
                <details key={i} className="group border-b border-neutral-200 pb-6">
-                  <summary className="flex justify-between items-center font-medium cursor-pointer list-none text-lg text-neutral-800 hover:text-blue-900 transition-colors">
+                  <summary className="flex justify-between items-center font-medium cursor-pointer list-none text-lg text-neutral-800 hover:text-missao transition-colors">
                      {faq.question}
                      <span className="transition-transform group-open:rotate-45 ml-4"><X size={20} className="text-neutral-400" /></span>
                   </summary>
@@ -882,9 +877,9 @@ export default function Home() {
       <section id="contato" className="bg-white border-t border-neutral-200">
          <div className="max-w-[1800px] mx-auto grid lg:grid-cols-2">
             {/* Info Column */}
-            <div className="bg-[#F5F5F0] p-12 md:p-24 lg:border-r border-neutral-200">
-               <span className="text-xs font-bold uppercase tracking-widest text-blue-900 mb-6 block">Contato</span>
-               <h2 className="font-serif text-5xl md:text-7xl text-neutral-900 mb-12">Vamos<br/>Conversar.</h2>
+            <div className="bg-offwhite p-12 md:p-24 lg:border-r border-neutral-200">
+               <span className="text-xs font-bold uppercase tracking-widest text-missao mb-6 block">Contato</span>
+               <h2 className="font-display font-extrabold uppercase text-6xl md:text-7xl leading-[0.9] text-neutral-900 mb-12">Vamos<br/>Conversar.</h2>
                
                <div className="space-y-12 text-lg">
                   <div>
@@ -916,19 +911,19 @@ export default function Home() {
                <h3 className="font-serif text-3xl mb-8">Envie uma mensagem</h3>
                <form className="space-y-8">
                   <div className="relative group">
-                     <input type="text" placeholder=" " required className="peer w-full bg-transparent py-4 border-b border-neutral-300 outline-none focus:border-blue-900 transition-colors" />
-                     <label className="absolute left-0 top-4 text-neutral-400 text-lg transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-blue-900 peer-focus:font-bold peer-valid:-top-4 peer-valid:text-xs peer-valid:font-bold">Seu Nome</label>
+                     <input type="text" placeholder=" " required className="peer w-full bg-transparent py-4 border-b border-neutral-300 outline-none focus:border-missao transition-colors" />
+                     <label className="absolute left-0 top-4 text-neutral-400 text-lg transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-missao peer-focus:font-bold peer-valid:-top-4 peer-valid:text-xs peer-valid:font-bold">Seu Nome</label>
                   </div>
                   <div className="relative group">
-                     <input type="email" placeholder=" " required className="peer w-full bg-transparent py-4 border-b border-neutral-300 outline-none focus:border-blue-900 transition-colors" />
-                     <label className="absolute left-0 top-4 text-neutral-400 text-lg transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-blue-900 peer-focus:font-bold peer-valid:-top-4 peer-valid:text-xs peer-valid:font-bold">Seu E-mail</label>
+                     <input type="email" placeholder=" " required className="peer w-full bg-transparent py-4 border-b border-neutral-300 outline-none focus:border-missao transition-colors" />
+                     <label className="absolute left-0 top-4 text-neutral-400 text-lg transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-missao peer-focus:font-bold peer-valid:-top-4 peer-valid:text-xs peer-valid:font-bold">Seu E-mail</label>
                   </div>
                   <div className="relative group">
-                     <textarea rows={4} placeholder=" " required className="peer w-full bg-transparent py-4 border-b border-neutral-300 outline-none focus:border-blue-900 transition-colors resize-none"></textarea>
-                     <label className="absolute left-0 top-4 text-neutral-400 text-lg transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-blue-900 peer-focus:font-bold peer-valid:-top-4 peer-valid:text-xs peer-valid:font-bold">Sua Mensagem</label>
+                     <textarea rows={4} placeholder=" " required className="peer w-full bg-transparent py-4 border-b border-neutral-300 outline-none focus:border-missao transition-colors resize-none"></textarea>
+                     <label className="absolute left-0 top-4 text-neutral-400 text-lg transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-missao peer-focus:font-bold peer-valid:-top-4 peer-valid:text-xs peer-valid:font-bold">Sua Mensagem</label>
                   </div>
-                  <button className="px-12 py-5 bg-neutral-900 text-white font-bold uppercase tracking-widest text-sm hover:bg-blue-900 transition-all w-full md:w-auto flex items-center justify-center gap-3 group">
-                     Enviar Mensagem <Send size={16} className="group-hover:translate-x-1 transition-transform" />
+                  <button className="px-12 py-5 bg-neutral-900 text-white font-bold uppercase tracking-widest text-sm hover:bg-missao transition-all w-full md:w-auto flex items-center justify-center gap-3 group">
+                     Enviar Mensagem <Send size={16} className="group-hover:tranneutral-x-1 transition-transform" />
                   </button>
                </form>
             </div>
@@ -939,15 +934,13 @@ export default function Home() {
       <footer className="bg-white border-t border-neutral-200 py-12 px-6">
          <div className="max-w-[1800px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
-               <div className="relative w-6 h-6 grayscale opacity-50">
-                  <Image src="/LOGO-missionáriosd.png" alt="AHMDF" fill className="object-contain" />
-               </div>
-               <span className="font-serif font-bold text-neutral-400 text-sm">AHMDF © 2026. Todos os direitos reservados.</span>
+               <Image src="/marca/logo-amdfe-preto.png" alt="AMDFE Missionários" width={1202} height={410} className="h-6 w-auto opacity-60" />
+               <span className="font-serif font-bold text-neutral-400 text-sm">AMDFE © 2026. Todos os direitos reservados.</span>
             </div>
             <div className="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
-               <a href="#" className="hover:text-blue-900 transition-colors">Privacidade</a>
-               <a href="#" className="hover:text-blue-900 transition-colors">Termos de Uso</a>
-               <a href="#" className="hover:text-blue-900 transition-colors">Mapa do Site</a>
+               <a href="#" className="hover:text-missao transition-colors">Privacidade</a>
+               <a href="#" className="hover:text-missao transition-colors">Termos de Uso</a>
+               <a href="#" className="hover:text-missao transition-colors">Mapa do Site</a>
             </div>
          </div>
       </footer>
